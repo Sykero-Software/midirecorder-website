@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card, stores %}
+{% block main %}
+<section class="hero">
+  {{ bars }}
+  <div class="hero__art"><img src="{{ asset_url('img/professor.webp') }}" alt="{{ strings.hero.image_alt }}" width="{{ strings.hero.image_size[0] }}" height="{{ strings.hero.image_size[1] }}" fetchpriority="high"></div>
+  <div class="hero__text">
+    <h1>{% for line in strings.hero.headline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+    <p class="lead">{{ strings.hero.lead }}</p>
+    {{ stores(strings) }}
+  </div>
+</section>
+{{ keyboard }}
+<section class="band" id="uses">
+  <h2>{{ strings.uses.title }}</h2>
+  <div class="three">
+    {% for use in strings.uses["items"] %}<article>
+      <h3>{{ use.title }}</h3>
+      <p>{{ use.text }}</p>
+      <a class="more" href="{{ use.url.format(prefix=prefix) }}">{{ use.link }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% for show in strings.shows %}
+<section class="band show{{ ' show--tint' if loop.index is odd else ' show--flip' }}">
+  <div><h2>{{ show.title }}</h2><p>{{ show.text }}</p></div>
+  <div class="shot"><img src="{{ asset_url('img/' ~ show.image) }}" alt="{{ show.alt }}" width="{{ show.size[0] }}" height="{{ show.size[1] }}" loading="lazy"></div>
+</section>
+{% endfor %}
+<section class="band" id="features">
+  <h2>{{ strings.features.title }}</h2>
+  <ul class="features">
+    {% for item in strings.features["items"] %}<li>{{ item.text | md_inline }}{% if item.platform %} <span class="platform">{{ item.platform }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="band free">
+  <h2>{{ strings.free.title }}</h2>
+  <p>{{ strings.free.text }}</p>
+  {{ stores(strings) }}
+</section>
+{% if latest %}
+<section class="band" id="blog">
+  <h2>{{ strings.blog.home_title }}</h2>
+  <div class="post-list">{% for post in latest %}{{ post_card(post) }}{% endfor %}</div>
+  <p><a class="more" href="/blog/">{{ strings.blog.all_posts }}</a></p>
+</section>
+{% endif %}
+{% endblock %}

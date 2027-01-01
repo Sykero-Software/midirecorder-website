@@ -1,0 +1,51 @@
+# Configuration for https://midirecorder.sykero.fi/docs/. Build with `make site`, never a bare `zensical build`:
+# sitegen.docs stages exactly the nav pages per language and writes a per-language copy of this file.
+[project]
+site_name = "MIDI Recorder"
+site_description = "User guide for MIDI Recorder on Android and iOS."
+site_url = "https://midirecorder.sykero.fi/docs/"
+docs_dir = "_build/en/docs"
+site_dir = "_site/docs"
+nav = [
+  { "Home" = "index.md" },
+  { "Start here" = ["getting_started.md", "connecting.md"] },
+  { "Record and play" = ["recording.md", "playback.md", "chords_and_staff.md", "controls.md"] },
+  { "Your recordings" = ["files.md"] },
+  { "Help" = ["faq.md", "platform_differences.md"] },
+]
+
+[project.theme]
+font = false
+custom_dir = "theme"
+logo = "/assets/img/icon-192.png"
+favicon = "/assets/img/icon-192.png"
+features = ["navigation.sections", "navigation.footer", "navigation.top",
+            "navigation.tracking", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle = { icon = "material/weather-night", name = "Dark theme" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle = { icon = "material/weather-sunny", name = "Light theme" }
+
+[project.extra]
+homepage = "https://midirecorder.sykero.fi/"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+tables = {}
+footnotes = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}

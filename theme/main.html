@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/docs.css' | url }}?v={{ config.extra.assets.docs_css }}">
+  <link rel="stylesheet" href="/assets/css/embeds.css?v={{ config.extra.assets.embeds_css }}">
+  <script src="{{ 'assets/docs-theme.js' | url }}"></script>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/docs-sidebar.js' | url }}" defer></script>
+  <script src="/assets/js/lite-yt.js?v={{ config.extra.assets.lite_yt_js }}" defer></script>
+  {% if config.extra.site.analytics_id %}{% set consent = config.extra.site.consent %}
+  <script src="/assets/js/analytics.js?v={{ config.extra.assets.analytics_js }}" data-text="{{ consent.text }}" data-accept="{{ consent.accept }}" data-decline="{{ consent.decline }}" data-id="{{ config.extra.site.analytics_id }}"></script>{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+# Landing page and UI strings. `{prefix}` in a URL becomes "" for English and "/fi" for Finnish, for example.
+site_name: MIDI Recorder
+meta:
+  title: MIDI Recorder – play, and it's recorded
+  description: Record your Bluetooth or USB MIDI keyboard to standard .mid files on Android and iOS. Recording starts with your first note.
+  image_alt: "MIDI Recorder: Play. It's recorded."
+# Google Analytics 4 measurement ID (G-...). Empty: no analytics script and no consent banner on any page.
+analytics:
+  id: ""
+consent:
+  text: May this site use Google Analytics to count visits?
+  accept: Yes, that's fine
+  decline: No thanks
+nav:
+  skip: Skip to content
+  menu: Menu
+  theme_toggle: Switch between light and dark
+  links:
+    - {label: Uses, url: "{prefix}/#uses"}
+    - {label: Features, url: "{prefix}/#features"}
+    - {label: Blog, url: /blog/}
+    - {label: Docs, url: "{prefix}/docs/"}
+stores:
+  - {label: Get it on Google Play, url: "https://play.google.com/store/apps/details?id=fi.sykero.midirecorder"}
+  - {label: Download on the App Store, url: "https://apps.apple.com/us/app/midi-recorder-bluetooth-piano/id6784191099"}
+hero:
+  headline: [Play., It’s recorded.]
+  lead: MIDI Recorder saves what you play on a Bluetooth or USB keyboard as a standard MIDI file. It waits for your first note, and it can stop when you do.
+  image_alt: A white-haired professor playing a keyboard and giving a thumbs up
+  image_size: [600, 535]
+uses:
+  title: What do you play for?
+  items:
+    - title: Ideas you’d otherwise lose
+      text: Sit down and improvise. Recording starts with your first note, so there is no button between you and the idea. Keep the good takes as favorites and open them in your DAW later.
+      link: How recording works
+      url: "{prefix}/docs/recording/"
+    - title: Lessons and practice
+      text: A teacher records a passage and shares the file. The student plays it back on their own instrument, slows it down to half speed, and works back up to tempo at the same pitch.
+      link: Playing back and changing the speed
+      url: "{prefix}/docs/playback/"
+    - title: Organ and church music
+      text: Prepare the accompaniment in advance and send the performance as a file. Manuals and pedals stay on the channels your instrument sends.
+      link: Connecting your instrument
+      url: "{prefix}/docs/connecting/"
+shows:
+  - title: See what you just played
+    text: Notes appear on a grand staff while you play, with the chord named beside them. Choose plain chord names (maj7, m, dim) or jazz symbols (Δ, −, °, ø). The key is detected as you go.
+    image: staff.webp
+    alt: MIDI Recorder recording, with a live staff and a chord name
+    size: [620, 1343]
+  - title: Slow it down, keep the pitch
+    text: Play any recording back through your instrument at anything from 0.5× to 2×. The keyboard makes the sound, so a slow take sounds as good as a fast one.
+    image: speed.webp
+    alt: The playback speed setting in MIDI Recorder, at 0.75×
+    size: [620, 1343]
+features:
+  title: Everything it does
+  items:
+    - text: "**Standard MIDI files.** Open them in any DAW, sequencer or notation app."
+    - text: "**Bluetooth and USB.** Works with BLE MIDI and USB MIDI instruments."
+    - text: "**Several instruments at once.** Each gets its own track and plays back to the right device."
+    - text: "**Auto-record and auto-stop.** Silence ends the take. Both are optional."
+    - text: "**Pedals and keys as controls.** Record, play or tap the tempo from your instrument."
+    - text: "**Metronome** with an optional count-in."
+    - text: "**Share and import.** Send takes, or open .mid files from other apps."
+    - text: "**Reconnects by itself** when your keyboard powers on."
+      platform: Android
+    - text: "**Home-screen widget and Pebble watchapp.**"
+      platform: Android
+free:
+  title: Every feature is free, and stays free
+  text: I’m a developer and a musician who improvises often. I got tired of losing good ideas, so I built MIDI Recorder for myself. I use it regularly and keep developing it. An optional purchase supports the work, and no feature is locked behind it.
+blog:
+  title: Blog
+  home_title: From the blog
+  all_posts: All posts
+  category: "Category: {name}"
+  tag: "Tag: {name}"
+  tags_title: All tags
+  all_tags: All tags
+  posted_in: "Posted in:"
+  previous_page: Previous page
+  next_page: Next page
+footer:
+  requirements: Needs Android 12 or iOS 16, and a Bluetooth or USB MIDI instrument.
+  made_by: Made by
+  links:
+    - {label: Privacy, url: /privacy/}
+    - {label: Support, url: /support/}
+    - {label: RSS, url: /feed/}
