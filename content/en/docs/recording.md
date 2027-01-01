@@ -22,6 +22,10 @@ Turn on **Stop recording after silence** and set **Silence timeout (s)**. The de
 
 With auto-record on, the timeout applies even if this switch is off. To change the time, turn the switch on to see the field.
 
+<div class="shots" markdown>
+![The recording settings: auto-record, silence timeout and skipping short takes](images/settings-recording.webp)
+</div>
+
 ## Skip short takes
 
 Turn on **Skip saving short recordings** to throw away false starts. Set **Min duration (s)** and **Min events**. The defaults are 30 seconds and 500. **Min events** counts the notes you played. A take that is below either limit is not saved. The duration includes any silence before auto-stop ended the take.
@@ -33,6 +37,10 @@ MIDI sends more than notes: pedals, sound changes, pitch bend and so on. Under *
 System Exclusive (SysEx) messages, which are instrument-specific data, are currently not recorded, whatever the switch says. Timing signals such as MIDI clock are not recorded either.
 
 The **MIDI Event Log** panel shows incoming messages. **Hide filtered events in MIDI log** is on by default. It only changes what the log shows, not what is recorded.
+
+<div class="shots" markdown>
+![The list of MIDI event types that can be recorded](images/settings-filters.webp)
+</div>
 
 ## Metronome and count-in
 
@@ -48,6 +56,10 @@ In **Settings** under **Metronome**:
 
 !!! note
     The metronome tempo is not saved in the file. Recordings always use 120 BPM as their file tempo. The timing of your playing is kept, but bar lines in other software do not follow the metronome.
+
+<div class="shots" markdown>
+![The metronome panel during a take](images/metronome.webp)
+</div>
 
 ## Recording in the background (Android)
 

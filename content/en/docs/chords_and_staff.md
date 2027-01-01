@@ -21,6 +21,11 @@ In **Settings** under **Chord & key analysis**, choose the **Notation style**:
 - **Text (maj7, m, dim)** (the default)
 - **Jazz (Δ, −, °, ø)**
 
+<div class="shots" markdown>
+![The chord name and the live staff during a take](images/recording.webp)
+![The chord and key settings](images/settings-chords.webp)
+</div>
+
 ## Key detection
 
 The key decides how notes are written, for example F♯ or G♭. By default the app detects it from what you play. **Key detection sensitivity** in **Settings** sets how fast it follows: **Stable** (slowest), **Balanced** (the default) or **Responsive** (fastest).

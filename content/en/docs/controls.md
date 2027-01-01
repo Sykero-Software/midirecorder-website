@@ -16,6 +16,11 @@ If you prefer, turn on **Enter manually** and choose **Control Change** (pedals,
 
 Use the switch on a binding to turn it off, tap the binding to edit it, or tap the bin icon to delete it.
 
+<div class="shots" markdown>
+![Three bindings in the Controls list](images/controls.webp)
+![Editing a binding](images/controls-edit.webp)
+</div>
+
 ## Actions
 
 - **Start/stop recording**, **Start recording**, **Stop recording**. To cancel while the app waits for your first note, use **Stop recording**. **Start/stop recording** does not cancel the wait.

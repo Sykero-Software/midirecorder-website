@@ -28,6 +28,11 @@ For Bluetooth, open the device list and tap the Bluetooth icon at the top right.
 
 To remove an instrument, disconnect it first. Then open the three-dot menu on its row and tap **Forget device**. You cannot rename instruments in the iOS version.
 
+<div class="shots" markdown>
+![The device list with one connected instrument (Android)](images/device-list.webp)
+![Adding the USB slot (Android)](images/add-device-usb.webp)
+</div>
+
 ## Auto-connect (Android)
 
 The switch on each row of the device list turns the instrument on or off for the app. It is the same setting as **Auto-connect** on the instrument's own screen. When it is on, the app connects to the instrument when it finds it.

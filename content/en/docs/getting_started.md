@@ -5,7 +5,7 @@ This page takes you from installing the app to hearing your first recording play
 ## Install
 
 - (Android) Install [MIDI Recorder from Google Play](https://play.google.com/store/apps/details?id=fi.sykero.midirecorder).
-- (iOS) Install MIDI Recorder from the App Store.
+- (iOS) Install [MIDI Recorder from the App Store](https://apps.apple.com/us/app/midi-recorder-bluetooth-piano/id6784191099).
 
 ## Connect your instrument
 
@@ -46,6 +46,11 @@ On iOS there is nothing to choose. Recordings go to the app's own folder, which 
 
 The recording appears in the file list. Its name is **Recording**, with the date, time, size, length and number of notes below it.
 
+<div class="shots" markdown>
+![The main screen with the record button, the staff and the file list](images/main.webp)
+![A take in progress, with the time, the number of notes and the chord](images/recording.webp)
+</div>
+
 ## Play it back
 
 Tap the recording in the list. It starts playing on your instrument. Use the pause and stop buttons that appear under the record button. The app does not make the sound itself, so keep the instrument connected and its volume up.
@@ -53,6 +58,11 @@ Tap the recording in the list. It starts playing on your instrument. Use the pau
 ## Arrange the main screen
 
 The main screen is made of panels. Open the three-dot menu at the top right and tap **Panels** to choose which ones you see: **Chord Analysis**, **Metronome**, **Recordings** (the file list) and **MIDI Event Log** (a list of incoming and outgoing MIDI messages). The **Recording** panel is always shown. To change the order, hold the phone upright and drag a panel by the handle on its left. Tap the cross to return.
+
+<div class="shots" markdown>
+![The three-dot menu](images/menu.webp)
+![The Panels view, where each panel has a switch and a handle](images/menu-panels.webp)
+</div>
 
 ## Next steps
 

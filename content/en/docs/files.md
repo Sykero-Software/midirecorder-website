@@ -27,6 +27,10 @@ Open the three-dot menu on a row and tap **Rename**. The date and time at the st
 
 Open the row's menu and tap **Share** to send the file to another app. (Android) **Save a copy** writes a copy to a place you choose. (iOS) Use the share sheet to save the file to another place.
 
+<div class="shots" markdown>
+![The menu of one recording](images/file-menu.webp)
+</div>
+
 ## Import
 
 Open the three-dot menu at the top right, tap **Import MIDI files…** and pick one or more files. You can also send a MIDI file to MIDI Recorder from another app, using **Open with** or **Share** (Android) or by choosing to open it in MIDI Recorder from the share sheet (iOS). In that case the app asks before it copies the file. The original is not changed.
@@ -36,6 +40,10 @@ The imported file appears in the list but does not start playing. If you already
 ## Select several
 
 Press and hold a row, or choose **Select** from its menu. Tap more rows to add them, or tap the select all icon at the top. Then share or delete them together with the icons next to it. Tap the cross to leave the selection.
+
+<div class="shots" markdown>
+![Two recordings selected](images/file-selection.webp)
+</div>
 
 ## Delete
 
