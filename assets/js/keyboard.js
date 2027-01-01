@@ -1,6 +1,7 @@
 /* The landing page's keyboard plays Bach's Prelude in C major (BWV 846, bars 1 to 19) by itself: keys light up, their
    notes rise out of them like a recording being made, and the chord is named as in the app. Visitors can press the keys
-   too; the piece then waits for them. Sound is off until it is turned on, and is synthesised here, without audio files.
+   too; the piece then waits for them. Sound is off until the visitor presses a key or the sound button, and is
+   synthesised here, without audio files. Once switched off with the button, pressing keys leaves it off.
    Everything stops while the keyboard is off screen or the tab is hidden. For readers who prefer reduced motion it
    starts paused. Without this script the drawing is a still picture. */
 (function () {
@@ -37,7 +38,7 @@
   var paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Sound: a soft electric-piano tone with a little room around it ----
-  var audio = null, output, wave, sound = false;
+  var audio = null, output, wave, sound = false, muted = false;
 
   function startAudio() {
     audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -55,6 +56,14 @@
     wet.gain.value = 0.18;
     output.connect(room).connect(wet).connect(limiter);
     wave = audio.createPeriodicWave(new Float32Array(8), new Float32Array([0, 1, 0.42, 0.2, 0.12, 0.05, 0.03, 0.02]));
+  }
+
+  function setSound(on) {
+    sound = on;
+    if (on && !audio) startAudio();
+    if (on) audio.resume();
+    output.gain.setTargetAtTime(on ? 1 : 0, audio.currentTime, 0.03);
+    showSound();
   }
 
   // `late`: how long ago the note began; a fixed delay evens that out, so the rhythm does not follow the frame rate.
@@ -160,6 +169,8 @@
     lift(event);
     if (!pitch) return;
     chord.textContent = "";
+    // A finger may only be scrolling the page, so touch turns the sound on when it lifts (see lift).
+    if (!sound && !muted && event.pointerType === "mouse") setSound(true);
     held[event.pointerId] = { pitch: pitch, note: add(+pitch, clock, Infinity), voice: strike(+pitch, 0.05) };
     draw();
     update();
@@ -171,6 +182,10 @@
     delete held[event.pointerId];
     mine.note.end = Math.max(clock, mine.note.start + 0.05);
     if (mine.voice) release(mine.voice, audio.currentTime);
+    if (!sound && !muted && event.type === "pointerup") {
+      setSound(true);
+      strike(+mine.pitch, 0.05, 0.4);
+    }
     resumeAt = clock + WAIT;
     update();
   }
@@ -204,17 +219,16 @@
     element.addEventListener("click", function () { onClick(); show(); update(); });
     show();
     buttons.appendChild(element);
+    return show;
   }
 
   var SPEAKER = '<path d="M3 9v6h4l6 5V4L7 9z"/>';
-  button(function () {
+  var showSound = button(function () {
     return sound ? [box.dataset.soundOff, SPEAKER + '<path class="line" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/>']
       : [box.dataset.soundOn, SPEAKER + '<path class="line" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'];
   }, function () {
-    sound = !sound;
-    if (sound && !audio) startAudio();
-    if (sound) audio.resume();
-    output.gain.setTargetAtTime(sound ? 1 : 0, audio.currentTime, 0.03);
+    muted = sound;
+    setSound(!sound);
   });
   button(function () {
     return paused ? [box.dataset.play, '<path d="M6 3l15 9-15 9z"/>'] : [box.dataset.pause, '<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>'];
