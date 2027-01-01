@@ -33,7 +33,7 @@ def test_analytics_script_only_with_a_measurement_id(tmp_path, monkeypatch, ga):
     build(_site(tmp_path, monkeypatch, analytics={"id": ga}), out, tmp_path / "data", docs=False)
     html = (out / "index.html").read_text()
     assert ("js/analytics.js" in html) is bool(ga) and ('data-id="G-TEST123"' in html) is bool(ga)
-    assert "googletagmanager" not in html  # only the script itself adds it, after consent
+    assert "googletagmanager" not in html  # only the script itself adds it
 
 
 def test_second_language_gets_its_own_prefix_and_english_fallback(tmp_path, monkeypatch):

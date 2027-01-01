@@ -27,7 +27,7 @@ A YouTube address alone on its own line becomes a click-to-play video. Run `make
 
 **Another language:** add `content/fi/site.yaml` with the translated keys and it is built under `/fi/`. Guide pages in `content/fi/docs/` replace the English ones one by one; anything missing stays in English.
 
-**Visitor statistics:** put the Google Analytics measurement ID into `analytics.id` in `site.yaml`. Every visitor is asked first, and nothing is loaded from Google before they accept. While the ID is empty there is no script and no banner.
+**Visitor statistics:** the Google Analytics measurement ID is `analytics.id` in `site.yaml`. Visitors in the EU/EEA, the UK and Switzerland are asked first, and nothing is loaded from Google before they accept; elsewhere it loads straight away. The region comes from the browser's time zone (`assets/js/analytics.js`). If the ID is empty, there is no script and no banner.
 
 ## First publication
 

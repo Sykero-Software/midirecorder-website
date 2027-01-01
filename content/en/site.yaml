@@ -6,7 +6,7 @@ meta:
   image_alt: "MIDI Recorder: Play. It's recorded."
 # Google Analytics 4 measurement ID (G-...). Empty: no analytics script and no consent banner on any page.
 analytics:
-  id: ""
+  id: G-HWGE6NYHP6
 consent:
   text: May this site use Google Analytics to count visits?
   accept: Yes, that's fine
