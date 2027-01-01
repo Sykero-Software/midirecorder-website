@@ -95,14 +95,22 @@ a { color: var(--link); }
 /* ---- Landing sections ---- */
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 44px; margin-top: 34px; }
 .three img { width: 100%; margin-bottom: 18px; border-radius: var(--radius); }
-.show { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
+/* A phone is much taller than its text, so each section shows only the part the text is about. The first phone rises from
+   the bottom edge (top of the screen visible), the flipped one hangs from the top edge (bottom of the screen visible). */
+.show { --pad: clamp(44px, 6vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 6vw, 90px); align-items: center;
+  padding-top: 0; padding-bottom: 0; overflow: hidden; overflow: clip; }
+.show > div:first-child { padding: var(--pad) 0; }
 .show--tint { background: var(--tint); }
-.show--flip .shot { order: -1; }
-.shot { display: flex; justify-content: center; }
-.shot img { width: min(310px, 78vw); border: 9px solid #15161a; border-radius: 34px; box-shadow: 0 24px 50px #0004; }
+.shot { display: flex; justify-content: center; align-items: flex-start; height: 400px; margin-top: var(--pad); }
+.show--flip .shot { order: -1; align-items: flex-end; margin: 0 0 var(--pad); }
+.shot img { flex: none; width: min(310px, 78vw); border: 9px solid #15161a; border-radius: 34px; box-shadow: 0 24px 50px #0004; }
 @media (max-width: 760px) {
   .show { grid-template-columns: minmax(0, 1fr); }
-  .show--flip .shot { order: 0; }
+  .show > div:first-child { padding-bottom: 32px; }
+  .shot { height: 360px; margin-top: 0; }
+  /* One column: the text comes first, and the phone fades in below it. Hanging from the edge it would meet the phone above. */
+  .show--flip .shot { order: 0; overflow: hidden; margin-inline: -24px; margin-bottom: 0; padding-bottom: var(--pad); height: 400px;
+    -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
 }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 0 44px; margin: 34px 0 0;
   padding: 0; list-style: none; }

@@ -23,7 +23,7 @@ Turn on **Stop recording after silence** and set **Silence timeout (s)**. The de
 With auto-record on, the timeout applies even if this switch is off. To change the time, turn the switch on to see the field.
 
 <div class="shots" markdown>
-![The recording settings: auto-record, silence timeout and skipping short takes](images/settings-recording.webp)
+[![The recording settings: auto-record, silence timeout and skipping short takes](images/settings-recording.webp){ .crop style="aspect-ratio: 300 / 324; object-position: 0 24%" }](images/settings-recording.webp)
 </div>
 
 ## Skip short takes
@@ -58,7 +58,7 @@ In **Settings** under **Metronome**:
     The metronome tempo is not saved in the file. Recordings always use 120 BPM as their file tempo. The timing of your playing is kept, but bar lines in other software do not follow the metronome.
 
 <div class="shots" markdown>
-![The metronome panel during a take](images/metronome.webp)
+[![The metronome panel during a take](images/metronome.webp){ .crop style="aspect-ratio: 300 / 188; object-position: 0 34%" }](images/metronome.webp)
 </div>
 
 ## Recording in the background (Android)

@@ -28,7 +28,7 @@ Open the three-dot menu on a row and tap **Rename**. The date and time at the st
 Open the row's menu and tap **Share** to send the file to another app. (Android) **Save a copy** writes a copy to a place you choose. (iOS) Use the share sheet to save the file to another place.
 
 <div class="shots" markdown>
-![The menu of one recording](images/file-menu.webp)
+[![The menu of one recording](images/file-menu.webp){ .crop style="aspect-ratio: 300 / 299; object-position: 0 80%" }](images/file-menu.webp)
 </div>
 
 ## Import

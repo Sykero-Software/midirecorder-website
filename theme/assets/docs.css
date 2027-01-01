@@ -73,6 +73,9 @@
 .md-typeset .shots { display: flex; flex-wrap: wrap; gap: 16px; margin: 1.2em 0; }
 .md-typeset .shots p { display: contents; }
 .md-typeset .shots img { width: 240px; max-width: 100%; height: auto; border: 1px solid var(--mr-border); border-radius: 16px; }
+/* A crop shows only the part the text is about and links to the whole picture. The window is set per image:
+   aspect-ratio: 300 / <height>; object-position: 0 <y%>, measured on a picture scaled to 300 x 650. */
+.md-typeset .shots img.crop { width: 320px; object-fit: cover; }
 
 /* ---- Docs layout: narrower text column, left navigation from 60em ----
    Material shows the primary (left) sidebar only from 76.25em and a drawer below it; here the sidebar is permanent from

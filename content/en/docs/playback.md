@@ -19,7 +19,7 @@ When you pause or stop, the app releases the sustain pedal and stops the notes t
 Start a file and tap the speed button (**1.00×**) to choose a speed from 0.50× to 2.00×. Use the slider or a preset. The pitch does not change, only the tempo. **Reset to 1×** restores the original speed, and so does a long press on the speed button. The app remembers the speed.
 
 <div class="shots" markdown>
-![The playback speed sheet, with a slider and presets](images/playback-speed.webp)
+[![The playback speed sheet, with a slider and presets](images/playback-speed.webp){ .crop style="aspect-ratio: 300 / 278; object-position: 0 100%" }](images/playback-speed.webp)
 </div>
 
 ## Autoplay
