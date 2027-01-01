@@ -4,6 +4,7 @@
 <section class="hero">
   {{ bars }}
   <div class="hero__art"><img src="{{ asset_url('img/professor.webp') }}" alt="{{ strings.hero.image_alt }}" width="{{ strings.hero.image_size[0] }}" height="{{ strings.hero.image_size[1] }}" fetchpriority="high"></div>
+  <img class="hero__phone" src="{{ asset_url('img/' ~ strings.hero.phone.image) }}" alt="{{ strings.hero.phone.alt }}" width="{{ strings.hero.phone.size[0] }}" height="{{ strings.hero.phone.size[1] }}">
   <div class="hero__text">
     <h1>{% for line in strings.hero.headline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
     <p class="lead">{{ strings.hero.lead }}</p>

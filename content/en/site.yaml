@@ -32,6 +32,10 @@ hero:
   sound_off: Turn the sound off
   image_alt: A white-haired professor playing a keyboard and giving a thumbs up
   image_size: [600, 535]
+  phone:  # always the dark one: the hero is dark in both themes
+    image: staff-dark.webp
+    alt: "The main screen of MIDI Recorder during a take: the time, the chord, a live staff and the list of recordings"
+    size: [620, 1343]
 uses:
   title: What do you play for?
   items:
