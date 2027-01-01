@@ -9,6 +9,8 @@ MIDI Recorder records what you play on a MIDI instrument and saves it as a Stand
 - Plays recordings back to your instrument.
 - Shows the notes on a staff and names the chords you play.
 - Lets you control it with pedals and keys.
+- Has a metronome with an optional count-in.
+- Shares recordings and imports MIDI files.
 
 ## Requirements
 
@@ -18,6 +20,8 @@ MIDI Recorder records what you play on a MIDI instrument and saves it as a Stand
 ## Guides
 
 - [Getting started](getting_started.md)
+- [Improvising without losing ideas](improvising.md)
+- [Lessons and practice](lessons.md)
 - [Connecting instruments](connecting.md)
 - [Recording](recording.md)
 - [Playback](playback.md)

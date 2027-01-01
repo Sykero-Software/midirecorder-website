@@ -26,6 +26,8 @@ stores:
 hero:
   headline: [Play., It’s recorded.]
   lead: MIDI Recorder saves what you play on a Bluetooth or USB keyboard as a standard MIDI file. It waits for your first note, and it can stop when you do.
+  pause: Pause the keyboard animation
+  play: Play the keyboard animation
   image_alt: A white-haired professor playing a keyboard and giving a thumbs up
   image_size: [600, 535]
 uses:
@@ -34,15 +36,15 @@ uses:
     - title: Ideas you’d otherwise lose
       image: use-improvising.webp
       alt: The professor improvising at a keyboard with his eyes closed, a phone recording beside him
-      text: Sit down and improvise. Recording starts with your first note, so there is no button between you and the idea. Keep the good takes as favorites and open them in your DAW later.
-      link: How recording works
-      url: "{prefix}/docs/recording/"
+      text: Turn on auto-record once. After that, every take starts with your first note, with no button between you and the idea. Keep the good takes as favorites and open them in your DAW later.
+      link: Set it up for improvising
+      url: "{prefix}/docs/improvising/"
     - title: Lessons and practice
       image: use-lessons.webp
       alt: The professor holding up a recording phone while a student plays a digital piano
       text: A teacher records a passage and shares the file. The student plays it back on their own instrument, slows it down to half speed, and works back up to tempo at the same pitch.
-      link: Playing back and changing the speed
-      url: "{prefix}/docs/playback/"
+      link: Use it in lessons
+      url: "{prefix}/docs/lessons/"
     - title: Organ and church music
       image: use-organ.webp
       alt: The professor playing a church organ, with a phone recording on the music desk
@@ -70,7 +72,7 @@ features:
     - text: "**Pedals and keys as controls.** Record, play or tap the tempo from your instrument."
     - text: "**Metronome** with an optional count-in."
     - text: "**Share and import.** Send takes, or open .mid files from other apps."
-    - text: "**Reconnects by itself** when your keyboard powers on."
+    - text: "**Auto-connect and auto-wake.** The app can reconnect when your keyboard powers on."
       platform: Android
     - text: "**Home-screen widget and Pebble watchapp.**"
       platform: Android
@@ -95,3 +97,5 @@ footer:
     - {label: Privacy, url: /privacy/}
     - {label: Support, url: /support/}
     - {label: RSS, url: /feed/}
+    # Enable when the channel has its first video:
+    # - {label: YouTube, url: "https://www.youtube.com/@MIDIRecorder"}

@@ -22,7 +22,7 @@ def test_landing_page_has_the_headline_stores_and_guide_links(tmp_path, monkeypa
     assert "<h1>Play.<br>It’s recorded.</h1>" in html
     assert html.count("play.google.com/store/apps/details?id=fi.sykero.midirecorder") == 2
     assert html.count("apps.apple.com/") == 2
-    assert 'href="/docs/recording/"' in html and 'class="strip"' in html
+    assert 'href="/docs/improvising/"' in html and 'class="strip"' in html
     assert 'id="blog"' not in html  # no posts: no empty blog section
     assert (out / "CNAME").read_text() == "midirecorder.sykero.fi\n"
 
@@ -44,4 +44,18 @@ def test_second_language_gets_its_own_prefix_and_english_fallback(tmp_path, monk
     build(content, out, tmp_path / "data", docs=False)
     html = (out / "fi" / "index.html").read_text()
     assert '<html lang="fi">' in html and "Mitä soitat?" in html and "Everything it does" in html
-    assert 'href="/fi/docs/recording/"' in html
+    assert 'href="/fi/docs/improvising/"' in html
+
+
+def test_keyboard_script_finds_every_key_it_plays():
+    import re
+
+    from sitegen import keyboard
+    drawing = keyboard.strip()
+    notes = {int(n) for n in re.findall(r'data-m="(\d+)"', drawing)}
+    assert notes == set(range(36, 97)), "five octaves without gaps"
+    script = (paths.ASSETS / "js" / "keyboard.js").read_text()
+    piece = script[script.index("var piece"):script.index("piece.sort")]
+    played = {int(n) for n in re.findall(r"\b([3-9]\d)\b(?!\.)", piece)}
+    assert played and played <= notes
+    assert keyboard.strip().count('class="white on"') == 3  # the still picture shows a chord

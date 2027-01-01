@@ -3,7 +3,7 @@ title: Privacy
 ---
 ## The app
 
-MIDI Recorder works offline. It collects no personal data, and your recordings stay on your device unless you share them yourself. The full policy is at [sykero.fi/midirecorder/privacy.html](https://sykero.fi/midirecorder/privacy.html).
+MIDI Recorder works offline. It collects no personal data, and your recordings are never sent to us. They stay on your device unless you share them, keep them in a synced folder, or your phone's own backup includes them. The full policy is at [sykero.fi/midirecorder/privacy.html](https://sykero.fi/midirecorder/privacy.html).
 
 ## This website
 

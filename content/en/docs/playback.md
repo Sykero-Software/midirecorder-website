@@ -4,7 +4,7 @@ The app plays recordings by sending MIDI back to your instrument. The instrument
 
 ## Play a file
 
-Tap a file in the list. Playback starts at once. Use the buttons above the list to pause, continue or stop. If no instrument can receive MIDI, tapping a file shows it, but the play button is disabled.
+Tap a file in the list. Playback starts at once. The playback controls appear under the record button while a file is playing or paused: pause or continue, stop, speed and autoplay. They disappear when playback ends. You cannot jump to another point in the file. If no instrument can receive MIDI, tapping a file shows it, but the play button is disabled.
 
 A recording also contains the pedal, sound change and other messages you recorded. Playing it can therefore change settings on your instrument, such as the selected sound.
 
@@ -16,15 +16,15 @@ When you pause or stop, the app releases the sustain pedal and stops the notes t
 
 ## Playback speed
 
-Tap the speed button (**1.00×**) to choose a speed from 0.50× to 2.00×. Use the slider or a preset. The pitch does not change, only the tempo. **Reset to 1×** restores the original speed, and so does a long press on the speed button. The app remembers the speed.
+Start a file and tap the speed button (**1.00×**) to choose a speed from 0.50× to 2.00×. Use the slider or a preset. The pitch does not change, only the tempo. **Reset to 1×** restores the original speed, and so does a long press on the speed button. The app remembers the speed.
 
 ## Autoplay
 
-The button with the music list icon changes autoplay:
+The button with the music list icon is among the playback controls. Each tap changes the mode:
 
-- **Auto-play: off**
-- **Auto-play: newest → oldest**
-- **Auto-play: oldest → newest**
+- Grey icon: autoplay is off.
+- Arrow down: from newest to oldest, down the list.
+- Arrow up: from oldest to newest, up the list.
 
 After a file ends, the next one in the list starts. Autoplay stops at the end of the list.
 

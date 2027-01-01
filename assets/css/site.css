@@ -68,6 +68,13 @@ a { color: var(--link); }
 .strip .note { fill: var(--note); }
 .strip .white { fill: #fff; }
 .strip .black { fill: #0b0b3d; }
+.strip .white, .strip .black { transition: fill .12s; }
+.strip .on { fill: var(--note); }
+.strip .black.on { fill: #9a63e0; }
+.keyboard { position: relative; }
+.keyboard .icon-button { position: absolute; top: 8px; right: max(5vw, 18px, calc((100vw - 1180px) / 2)); width: 32px; height: 32px;
+  background: #06073acc; color: #fff; }
+.keyboard .icon-button svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero__text { order: -1; padding: 40px 18px 0; }

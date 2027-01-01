@@ -10,6 +10,7 @@ nav = [
   { "Home" = "index.md" },
   { "Start here" = ["getting_started.md", "connecting.md"] },
   { "Record and play" = ["recording.md", "playback.md", "chords_and_staff.md", "controls.md"] },
+  { "Ways to use it" = ["improvising.md", "lessons.md"] },
   { "Your recordings" = ["files.md"] },
   { "Help" = ["faq.md", "platform_differences.md"] },
 ]

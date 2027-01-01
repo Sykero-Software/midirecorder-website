@@ -4,19 +4,19 @@ MIDI Recorder works with Bluetooth Low Energy (BLE) MIDI and USB MIDI instrument
 
 ## Open the device list
 
-Tap the app name at the top of the main screen. You can also open **Settings** and tap the **Devices** card. A dot shows the state of each instrument, and it flashes when the instrument sends something.
+Tap the app name at the top of the main screen. You can also open **Settings** and tap the **Devices** card. The dot next to each instrument is green when it is connected, yellow when it is found but not connected, and grey when it is not found. The dot flashes when the instrument sends something.
 
 ## Bluetooth (Android)
 
 1. Turn the instrument on.
 2. In the device list, tap **+** (**Add device**).
 3. Choose the **BLE** tab. The app scans while you wait (**Scanning…**).
-4. Tap your instrument.
+4. Tap your instrument. It is added to the device list, and the app connects to it.
 
 ## USB (Android)
 
 1. Connect the instrument with a cable. Your phone may need a USB adapter.
-2. In the device list, tap **+**, choose the **USB** tab and tap **Add USB MIDI slot**.
+2. In the device list, tap **+** (**Add device**), choose the **USB** tab and tap **Add USB MIDI slot**.
 
 There is one USB slot. It is not tied to a particular instrument, so it works with whichever USB instrument you plug in. Only one USB instrument can be used at a time.
 
@@ -24,9 +24,9 @@ There is one USB slot. It is not tied to a particular instrument, so it works wi
 
 USB instruments are added to the list as soon as you plug them in.
 
-For Bluetooth, open the device screen and tap the Bluetooth button (**Bluetooth devices**) at the top. The system's Bluetooth MIDI list opens. Connect your instrument there.
+For Bluetooth, open the device list and tap the Bluetooth icon at the top right. The system's Bluetooth MIDI list opens. Connect your instrument there.
 
-To remove an instrument, disconnect it first. Then open the menu on its row and tap **Forget device**.
+To remove an instrument, disconnect it first. Then open the three-dot menu on its row and tap **Forget device**. You cannot rename instruments in the iOS version.
 
 ## Auto-connect (Android)
 
@@ -59,7 +59,7 @@ You cannot change ports or remove instruments while recording or playing.
 
 ## Bluetooth permissions (Android)
 
-The app needs permission to find and connect to nearby devices. Tap **Bluetooth Permissions** on the main screen. The app does not use your location. Some phones still find Bluetooth instruments only when location services are on. In that case the app shows **Open location settings**.
+The app needs permission to find and connect to nearby devices. Tap **Bluetooth Permissions** on the main screen. The app does not use your location. Some phones still find Bluetooth instruments only when location is switched on. The app shows **Open location settings** whenever location is off. If your instrument is found without it, or you use only USB, you can ignore the button.
 
 The iOS version asks for Bluetooth access through the usual system prompt.
 
@@ -68,6 +68,6 @@ The iOS version asks for Bluetooth access through the usual system prompt.
 - Check that the instrument is on and its Bluetooth MIDI function is enabled. Some instruments turn it off after a while.
 - Make sure it is a MIDI connection. Bluetooth audio, used for speakers, is not the same thing.
 - Close other apps and disconnect other phones or computers from the instrument. It usually accepts only one connection.
-- (Android) Check the Bluetooth permission, that Bluetooth is on, and location services if the app asks.
+- (Android) Check the Bluetooth permission, that Bluetooth is on, and that location is on.
 - Turn the instrument off and on again, then open the device list.
 - (USB) Check that the cable carries data, not only power, and that your adapter supports it.
