@@ -80,6 +80,7 @@ a { color: var(--link); }
 
 /* ---- Landing sections ---- */
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 44px; margin-top: 34px; }
+.three img { width: 100%; margin-bottom: 18px; border-radius: var(--radius); }
 .show { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
 .show--tint { background: var(--tint); }
 .show--flip .shot { order: -1; }

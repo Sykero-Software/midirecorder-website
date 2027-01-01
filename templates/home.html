@@ -15,6 +15,7 @@
   <h2>{{ strings.uses.title }}</h2>
   <div class="three">
     {% for use in strings.uses["items"] %}<article>
+      <img src="{{ asset_url('img/' ~ use.image) }}" alt="{{ use.alt }}" width="800" height="420" loading="lazy">
       <h3>{{ use.title }}</h3>
       <p>{{ use.text }}</p>
       <a class="more" href="{{ use.url.format(prefix=prefix) }}">{{ use.link }}</a>

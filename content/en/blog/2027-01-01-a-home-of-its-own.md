@@ -4,6 +4,8 @@ date: 2027-01-01
 slug: a-home-of-its-own
 categories: [News]
 tags: [website]
+image: blog/professor-writing.jpg
+image_alt: The professor writing at a desk with a fountain pen, a small keyboard beside him
 summary: A new website with a user guide and a blog, and what you can find on it.
 ---
 Until now MIDI Recorder has lived on a single page of my company's website. The app has outgrown it, so here is a site of its own.
