@@ -79,8 +79,8 @@ features:
     - text: "**Home-screen widget and Pebble watchapp.**"
       platform: Android
 free:
-  title: Every feature is free, and stays free
-  text: I’m a developer and a musician who improvises often. I got tired of losing good ideas, so I built MIDI Recorder for myself. I use it regularly and keep developing it. An optional purchase supports the work, and no feature is locked behind it.
+  title: Every feature is free
+  text: I’m a developer and a musician who improvises often. I got tired of losing good ideas, so I built MIDI Recorder for myself. I use it regularly and keep developing it. What is free now stays free, and an optional purchase supports the work.
 blog:
   title: Blog
   home_title: From the blog

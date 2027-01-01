@@ -31,7 +31,7 @@ No. The app records what you play. Open the file in music software to edit it.
 
 ## Is there a paid version?
 
-All features are free. There is an optional one-time purchase, shown on the **Buy license** card, that supports development and removes the ad banner (that card). On iOS you can get it back on a new device with **Restore purchases** on the **Information** screen.
+All features are free today, and the free features will stay free. There is an optional one-time purchase, shown on the **Buy license** card, that supports development and removes the ad banner (that card). On iOS you can get it back on a new device with **Restore purchases** on the **Information** screen.
 
 ## Is my data sent anywhere?
 
