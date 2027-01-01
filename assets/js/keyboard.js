@@ -1,5 +1,5 @@
-/* The landing page's keyboard plays a short piece by itself, silently: keys light up and their notes rise out of them,
-   like a recording being made. Without this script, or for readers who prefer reduced motion, the drawing stays still.
+/* The landing page's keyboard plays Bach's Prelude in C major (BWV 846, bars 1 to 19) by itself, silently: keys light up, their
+   notes rise out of them like a recording being made, and the chord is named as in the app. Without this script, or for readers who prefer reduced motion, the drawing stays still.
    It stops while it is off screen or the tab is hidden, and the button pauses it. */
 (function () {
   var box = document.querySelector(".keyboard");
@@ -8,50 +8,49 @@
   var keys = {};
   box.querySelectorAll("[data-m]").forEach(function (key) { keys[key.dataset.m] = key; });
 
-  var BEAT = 0.62;     // seconds
-  var SPEED = 20;      // drawing units a note rises per second
+  var STEP = 0.23;     // seconds, a sixteenth note
+  var SPEED = 28;      // drawing units a note rises per second
   var FLOOR = 64;      // where the keys begin; the roll is above it
-  var LENGTH = 32;     // beats, then it starts over
 
-  // [beat, MIDI note, beats]. Written for this page: Am7 - Fmaj7 - C - E7, twice, with a small melody on top.
-  var piece = [];
-  [[45, 52, 57, 60], [41, 48, 57, 60], [48, 52, 55, 60], [40, 52, 56, 59],
-   [45, 52, 57, 60], [41, 48, 57, 60], [43, 50, 55, 59], [45, 52, 57, 60]].forEach(function (chord, bar) {
-    piece.push([bar * 4, chord[0], 3.6]);
-    [1, 2, 3, 2, 1, 2].forEach(function (voice, i) { piece.push([bar * 4 + 1 + i * 0.5, chord[voice], 0.45]); });
-  });
-  piece.push([0, 76, 1.4], [1.5, 74, 0.4], [2, 72, 1.8], [4, 69, 1.4], [5.5, 72, 0.4], [6, 76, 1.8],
-    [8, 79, 1.4], [9.5, 76, 0.4], [10, 72, 0.9], [11, 74, 0.9], [12, 71, 2.6], [15, 68, 0.9],
-    [16, 69, 0.9], [17, 72, 0.9], [18, 76, 1.8], [20, 77, 1.4], [21.5, 76, 0.4], [22, 72, 1.8],
-    [24, 74, 0.9], [25, 71, 0.9], [26, 67, 0.9], [27, 71, 0.9], [28, 72, 0.9], [29, 69, 2.6]);
-  piece.sort(function (a, b) { return a[0] - b[0]; });
+  // Every bar is one chord of five notes, broken in the same way twice.
+  var bars = [
+    ["C", 60, 64, 67, 72, 76], ["Dm7/C", 60, 62, 69, 74, 77], ["G7/B", 59, 62, 67, 74, 77], ["C", 60, 64, 67, 72, 76],
+    ["Am/C", 60, 64, 69, 76, 81], ["D7/C", 60, 62, 66, 69, 74], ["G/B", 59, 62, 67, 74, 79], ["Cmaj7/B", 59, 60, 64, 67, 72],
+    ["Am7", 57, 60, 64, 67, 72], ["D7", 50, 57, 62, 66, 72], ["G", 55, 59, 62, 67, 71], ["C♯dim7/G", 55, 58, 64, 67, 73],
+    ["Dm/F", 53, 57, 62, 69, 74], ["Bdim7/F", 53, 56, 62, 65, 71], ["C/E", 52, 55, 60, 67, 72], ["Fmaj7/E", 52, 53, 57, 60, 65],
+    ["Dm7", 50, 53, 57, 60, 65], ["G7", 43, 50, 55, 59, 65], ["C", 48, 52, 55, 60, 64]];
+  var figure = [[1, 8], [2, 7], [3, 1], [4, 1], [5, 1], [3, 1], [4, 1], [5, 1]];  // [which note, how many steps]
 
   var clock = 0;       // seconds played
-  var next = 0;        // index of the next note, counted over every round
+  var next = 0;        // the next step, counted over every round
   var live = [];       // notes on screen
   var last = null;
   var frame = 0;
   var visible = false;
   var paused = false;
 
-  function add(note, start) {
-    var key = keys[note[1]];
+  var chord = document.createElement("span");
+  chord.className = "chord";
+  chord.setAttribute("aria-hidden", "true");
+  box.appendChild(chord);
+
+  function add(pitch, start, steps) {
+    var key = keys[pitch];
     var bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     bar.setAttribute("class", "note");
     bar.setAttribute("x", key.dataset.x);
     bar.setAttribute("width", key.dataset.w);
-    bar.setAttribute("rx", "4");
+    bar.setAttribute("rx", "3");
     roll.appendChild(bar);
-    live.push({ key: key, bar: bar, start: start, end: start + note[2] * BEAT, down: false });
+    live.push({ key: key, bar: bar, start: start, end: start + (steps - 0.1) * STEP, down: false });
   }
 
   function draw() {
-    for (;;) {
-      var note = piece[next % piece.length];
-      var start = (Math.floor(next / piece.length) * LENGTH + note[0]) * BEAT;
-      if (start > clock) break;
-      add(note, start);
-      next++;
+    for (; next * STEP <= clock; next++) {
+      var notes = bars[Math.floor(next / 16) % bars.length];
+      var part = figure[next % 8];
+      add(notes[part[0]], next * STEP, part[1]);
+      if (next % 16 === 0) chord.textContent = notes[0];
     }
     live = live.filter(function (n) {
       var down = clock < n.end;

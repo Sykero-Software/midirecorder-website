@@ -55,7 +55,7 @@ def test_keyboard_script_finds_every_key_it_plays():
     notes = {int(n) for n in re.findall(r'data-m="(\d+)"', drawing)}
     assert notes == set(range(36, 97)), "five octaves without gaps"
     script = (paths.ASSETS / "js" / "keyboard.js").read_text()
-    piece = script[script.index("var piece"):script.index("piece.sort")]
-    played = {int(n) for n in re.findall(r"\b([3-9]\d)\b(?!\.)", piece)}
-    assert played and played <= notes
+    bars = re.findall(r'\["[^"]+"((?:, \d+){5})\]', script)
+    assert len(bars) == 19  # Prelude in C major, bars 1 to 19
+    assert {int(n) for bar in bars for n in bar.split(", ")[1:]} <= notes
     assert keyboard.strip().count('class="white on"') == 3  # the still picture shows a chord

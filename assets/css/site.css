@@ -74,6 +74,8 @@ a { color: var(--link); }
 .keyboard { position: relative; }
 .keyboard .icon-button { position: absolute; top: 8px; right: max(5vw, 18px, calc((100vw - 1180px) / 2)); width: 32px; height: 32px;
   background: #06073acc; color: #fff; }
+.chord { position: absolute; top: 6px; margin-left: -12px; left: max(5vw, 18px, calc((100vw - 1180px) / 2)); padding: 2px 12px; border-radius: 999px;
+  background: #06073acc; color: #fff; font: 700 clamp(1.15rem, 2vw, 1.6rem)/1.35 var(--head); }
 .keyboard .icon-button svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
