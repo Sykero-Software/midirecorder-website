@@ -10,7 +10,7 @@
     {{ stores(strings) }}
   </div>
 </section>
-<div class="keyboard" data-pause="{{ strings.hero.pause }}" data-play="{{ strings.hero.play }}">{{ keyboard }}</div>
+<div class="keyboard" data-pause="{{ strings.hero.pause }}" data-play="{{ strings.hero.play }}" data-sound-on="{{ strings.hero.sound_on }}" data-sound-off="{{ strings.hero.sound_off }}">{{ keyboard }}</div>
 <script src="{{ asset_url('js/keyboard.js') }}" defer></script>
 <section class="band" id="uses">
   <h2>{{ strings.uses.title }}</h2>

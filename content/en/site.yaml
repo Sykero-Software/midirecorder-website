@@ -28,6 +28,8 @@ hero:
   lead: MIDI Recorder saves what you play on a Bluetooth or USB keyboard as a standard MIDI file. It waits for your first note, and it can stop when you do.
   pause: Pause the keyboard animation
   play: Play the keyboard animation
+  sound_on: Turn the sound on
+  sound_off: Turn the sound off
   image_alt: A white-haired professor playing a keyboard and giving a thumbs up
   image_size: [600, 535]
 uses:
