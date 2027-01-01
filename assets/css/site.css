@@ -62,7 +62,7 @@ a { color: var(--link); }
 .hero h1 { font-size: clamp(2.7rem, 4.5vw, 4.2rem); }
 .hero .hero__art { z-index: 1; }
 .hero__art img { width: 100%; max-width: 660px; }
-.hero__phone { align-self: center; width: clamp(168px, 17.8vw, 250px); max-width: none; margin: 30px 3.4vw 30px -4.8vw; border: 7px solid #34345f;
+.hero__phone { align-self: center; width: clamp(168px, 17.8vw, 250px); max-width: none; margin: 30px 3.4vw 30px -4.8vw; border: 7px solid light-dark(#15161a, #34345f);
   border-radius: clamp(20px, 2.2vw, 28px); box-shadow: 0 20px 44px #0008; }
 .hero__text { padding: 30px max(5vw, 18px) 30px 0; align-self: center; }
 .lead { max-width: 36ch; font-size: 1.2rem; }
