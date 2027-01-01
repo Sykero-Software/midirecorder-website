@@ -41,7 +41,7 @@ uses:
   items:
     - title: Ideas you’d otherwise lose
       image: use-improvising.webp
-      alt: The professor improvising at a keyboard with his eyes closed, a phone recording beside him
+      alt: The professor improvising at a keyboard with his eyes closed, a phone recording on top of it
       text: Turn on auto-record once. After that, every take starts with your first note, with no button between you and the idea. Keep the good takes as favorites and open them in your DAW later.
       link: Set it up for improvising
       url: "{prefix}/docs/improvising/"
