@@ -56,12 +56,12 @@ uses:
 shows:
   - title: See what you just played
     text: Notes appear on a grand staff while you play, with the chord named beside them. Choose plain chord names (maj7, m, dim) or jazz symbols (Δ, −, °, ø). The key is detected as you go.
-    image: staff.webp
+    image: staff  # assets/img/staff-{light,dark}.webp, shown by the page's theme
     alt: MIDI Recorder recording, with a live staff and a chord name
     size: [620, 1343]
   - title: Slow it down, keep the pitch
     text: Play any recording back through your instrument at anything from 0.5× to 2×. The keyboard makes the sound, so a slow take sounds as good as a fast one.
-    image: speed.webp
+    image: speed
     alt: The playback speed setting in MIDI Recorder, at 0.75×
     size: [620, 1343]
 features:

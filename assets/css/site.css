@@ -92,6 +92,14 @@ a { color: var(--link); }
 .btn--alt { background: none; box-shadow: inset 0 0 0 2px currentColor; color: inherit; }
 .btn:hover { background: var(--note); color: #1b1172; }
 
+/* Pictures with a light and a dark version. A hidden lazy image is not downloaded. */
+.only-dark, :root[data-theme="dark"] .only-light { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-light { display: none; }
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+}
+
 /* ---- Landing sections ---- */
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 44px; margin-top: 34px; }
 .three img { width: 100%; margin-bottom: 18px; border-radius: var(--radius); }
@@ -106,7 +114,7 @@ a { color: var(--link); }
   -webkit-mask-image: linear-gradient(to top, transparent 12px, #000 var(--fade)); mask-image: linear-gradient(to top, transparent 12px, #000 var(--fade)); }
 .show--flip .shot { order: -1; align-items: flex-end; padding: 0 0 var(--pad);
   -webkit-mask-image: linear-gradient(transparent 12px, #000 var(--fade)); mask-image: linear-gradient(transparent 12px, #000 var(--fade)); }
-.shot img { flex: none; width: min(310px, 78vw); border: 9px solid #15161a; border-radius: 34px; box-shadow: 0 24px 50px #0004; }
+.shot img { flex: none; width: min(310px, 78vw); border: 9px solid light-dark(#15161a, #34345f); border-radius: 34px; box-shadow: 0 24px 50px #0004; }
 @media (max-width: 760px) {
   .show { --fade: 90px; grid-template-columns: minmax(0, 1fr); }
   .show > div:first-child { padding-bottom: 12px; }

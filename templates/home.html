@@ -27,7 +27,9 @@
 {% for show in strings.shows %}
 <section class="band show{{ ' show--tint' if loop.index is odd else ' show--flip' }}">
   <div><h2>{{ show.title }}</h2><p>{{ show.text }}</p></div>
-  <div class="shot"><img src="{{ asset_url('img/' ~ show.image) }}" alt="{{ show.alt }}" width="{{ show.size[0] }}" height="{{ show.size[1] }}" loading="lazy"></div>
+  <div class="shot">
+    {%- for theme in ["light", "dark"] %}<img class="only-{{ theme }}" src="{{ asset_url('img/' ~ show.image ~ '-' ~ theme ~ '.webp') }}" alt="{{ show.alt }}" width="{{ show.size[0] }}" height="{{ show.size[1] }}" loading="lazy">{% endfor -%}
+  </div>
 </section>
 {% endfor %}
 <section class="band" id="features">
